@@ -1,0 +1,13 @@
+name: tests
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python demo.py
+      - run: python -m unittest test_demo
+      - run: for d in ai-assurance security-architecture information-systems technology-management; do (cd $d && python -m unittest) || exit 1; done
